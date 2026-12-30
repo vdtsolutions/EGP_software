@@ -34,7 +34,9 @@ def plot_linechart_sensor(self, df_pipe):
     self.ax5.figure.subplots_adjust(bottom=0.085, left=0.055, top=0.930, right=0.920)
     self.ax5.clear()
 
-    res = [f'F{i}H{j}' for i in range(1, self.config.F_columns + 1) for j in range(1, 5)]
+    # res = [f'F{i}H{j}' for i in range(1, self.config.F_columns + 1) for j in range(1, 5)]
+
+    res = ['F1H1', 'F1H2', 'F1H3', 'F1H4', 'F2H1', 'F2H2', 'F2H3', 'F2H4', 'F3H1', 'F3H2']
     df1 = df_pipe[res].apply(pd.to_numeric, errors='coerce')
 
     # ------------------- Denoising -------------------

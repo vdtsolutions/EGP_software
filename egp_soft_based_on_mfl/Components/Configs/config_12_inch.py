@@ -34,23 +34,23 @@ password='byy184'
 db_mysql ='egp12inch'
 
 # Source & table configuration
-source_dataset_id = 'Processed_data_12inch_gmfl_without_time'
-source_table_id = 'Egp_12_copy_x1'
+source_dataset_id = 'Processed_data_12inch_aegp'
+source_table_id = 'Main_12_copy_x1'
 project_id = 'quantum-theme-334609'
 table_name = f"{project_id}.{source_dataset_id}.{source_table_id}"
 
 
 
 # Number of sensors
-num_of_sensors = 144
+num_of_sensors = 20
 F_columns = int(num_of_sensors / 4)
 
 # Reference values
-oddo1 = 1029.4711
+oddo1 = 0
 oddo2 = 0
-roll_value = -17.08
-pitch_value = -1.15
-yaw_value = 75.91
+roll_value = 0
+pitch_value = 0
+yaw_value = 0
 
 # Pipe configefewf
 pipe_thickness = 7.1
