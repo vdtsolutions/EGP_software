@@ -72,6 +72,8 @@ To add a size, copy `config_12_inch.py` to `config_<size>_inch.py`, change its v
 
 ## Known issues
 
+See [TEST_REPORT.md](TEST_REPORT.md) for the full test results and the list of things to fix. The main ones:
+
 - BigQuery tables are looked up as `Main_<size>_copy_x<runid>` for every size. Data stored as `Egp_<size>_copy_x<runid>` won't be found.
 - The Counter vs Sensor chart shows only the first 10 Hall sensors.
 - The Pipe Analysis tab always reads 26 inch, run 1 data.
