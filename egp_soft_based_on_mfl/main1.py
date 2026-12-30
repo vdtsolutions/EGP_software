@@ -6134,7 +6134,7 @@ class Ui_MainWindow(QtWidgets.QWidget):
 
         if reply == QMessageBox.Yes:
             try:
-                connection2 = pymysql.connect(host='localhost', user='root', password='root', db='mfldesktop')
+                connection2 = pymysql.connect(host='localhost', user='root', password=os.environ.get("MYSQL_PASSWORD", ""), db='mfldesktop')
                 # Delete the row from the database
                 with connection2.cursor() as cursor:
                     # print("row_id....",row_id)

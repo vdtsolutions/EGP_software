@@ -1,8 +1,10 @@
+import os
 from logging import *
 from datetime import date
 user_name = 'root'
 
 def log__config():
+    os.makedirs('./logs', exist_ok=True)
     log_format = '{levelname} : Line no. {lineno} *** {name} *** {asctime} *** {message}'
     basicConfig(filename='./logs/log-' + str(date.today()) + '.log', level=DEBUG, filemode='a', format=log_format,
                 style='{')

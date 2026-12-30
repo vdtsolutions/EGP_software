@@ -5,6 +5,7 @@ from PyQt5.QtWidgets import (
 import matplotlib.pyplot as plt
 import matplotlib.patheffects as path_effects
 from google.cloud import bigquery
+from egp_soft_based_on_mfl.Components.Configs.db_credentials import mysql_credentials
 import json
 import pandas as pd
 import os
@@ -193,7 +194,7 @@ def delete_row_ori_tab9(self, row):
 
     if reply == QMessageBox.Yes:
         try:
-            connection2 = pymysql.connect(host='localhost', user='root', password='root', db='mfldesktop')
+            connection2 = pymysql.connect(**mysql_credentials(), db=self.config.db_mysql)
             # Delete the row from the database
             with connection2.cursor() as cursor:
                 # print("row_id....",row_id)

@@ -2,6 +2,7 @@
 import sys
 import pandas as pd
 import pymysql
+from egp_soft_based_on_mfl.Components.Configs.db_credentials import mysql_credentials
 
 from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import (
@@ -51,9 +52,10 @@ WORKING_HALLS = [
 ]
 
 threshold = 100
-host = 'localhost'
-user='root'
-password='byy184'
+_login = mysql_credentials()
+host = _login["host"]
+user = _login["user"]
+password = _login["password"]
 db_mysql='egp12inch'
 
 

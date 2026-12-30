@@ -5,7 +5,7 @@ from pathlib import Path
 user_name = 'root'
 
 def log__config():
-    log_dir = Path(r"D:\Anubhav\vdt_backend\GMFL_12_Inch_Desktop\backend_data\logs")
+    log_dir = Path(__file__).resolve().parents[1] / "backend_data" / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
 
     log_file = log_dir / f"log-{date.today()}.log"

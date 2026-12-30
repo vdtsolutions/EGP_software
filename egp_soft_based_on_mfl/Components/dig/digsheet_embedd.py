@@ -1386,7 +1386,7 @@ def _build_ui(project_root=None):
     # logo (optional)
     try:
         # change this path if needed
-        logo_img = Image.open(r"F:\work_new\client_software\PIE_dv_new\ui\icons\vdt-logo.png").resize((100, 100))
+        logo_img = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "LOGO-withoutbg.png")).resize((100, 100))
         logo_tk = ImageTk.PhotoImage(logo_img)
         logo_lbl = tk.Label(client_desc_frame, image=logo_tk, bg="white")
         logo_lbl.place(relx=1.0, rely=0.5, anchor="e", x=-10)

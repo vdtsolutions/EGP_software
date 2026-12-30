@@ -6,13 +6,14 @@ from PyQt5.QtWidgets import QMessageBox, QLabel
 from google.oauth2 import service_account
 from google.cloud import storage
 import Components.logger as logger
+from Components.db_credentials import mysql_credentials
 from datetime import datetime
 from google.cloud import bigquery
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 xyz=QWebEngineView
 # print(xyz)
 no_weld_indicator = False
-connection = pymysql.connect(host='localhost', user='root', password='root', db='egp1')
+connection = pymysql.connect(**mysql_credentials(), db='egp1')
 credentials = service_account.Credentials.from_service_account_file('./utils/Authorization.json')
 storage_client = storage.Client.from_service_account_json('./utils/GCS_Auth.json')
 sensor_values = json.loads(open('./utils/sensor_value_update.json').read())

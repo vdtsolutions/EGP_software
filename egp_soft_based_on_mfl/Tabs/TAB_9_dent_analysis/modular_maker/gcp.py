@@ -1,3 +1,4 @@
+from pathlib import Path
 import os
 
 import numpy as np
@@ -15,12 +16,13 @@ except ImportError:
 
 
     # Source & table configuration
+APP_ROOT = Path(__file__).resolve().parents[3]
 source_dataset_id = 'Egp_26inch_processed_data'
 source_table_id = 'Egp_26_copy_x1'
 project_id = 'quantum-theme-334609'
 table_name = f"{project_id}.{source_dataset_id}.{source_table_id}"
 
-credentials = service_account.Credentials.from_service_account_file(r'D:\Anubhav\softwares\EGP_software\EGP_software\egp_soft_based_on_mfl\utils\Authorization.json')
+credentials = service_account.Credentials.from_service_account_file(str(APP_ROOT / "utils" / "Authorization.json"))
 client = bigquery.Client(credentials=credentials, project=project_id)
 
 
@@ -29,8 +31,9 @@ client = bigquery.Client(credentials=credentials, project=project_id)
 selected_inch = 26
 runid = 1
 # pipe_id = 1
-folder_path1 = r"D:\Anubhav\data_egp\circular_dent_maker\modular_maker\data_pkl"
-folder_path = r"D:\Anubhav\data_egp\circular_dent_maker\modular_maker\data_clock"
+DENT_CACHE = APP_ROOT / "backend_data" / "data_generated" / "dent_analysis"
+folder_path1 = str(DENT_CACHE / "data_pkl")
+folder_path = str(DENT_CACHE / "data_clock")
 os.makedirs(folder_path, exist_ok=True)
 # Weld_id_tab9 = 2
 oddo1 = 1029.4711
