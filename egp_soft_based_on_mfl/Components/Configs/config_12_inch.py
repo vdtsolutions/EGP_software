@@ -1,6 +1,7 @@
 import json
 import os
 import pymysql
+from egp_soft_based_on_mfl.Components.Configs.db_credentials import mysql_credentials
 from datetime import datetime
 from google.oauth2 import service_account
 from google.cloud import storage
@@ -27,9 +28,10 @@ app = None
 msg = None
 
 #localdb connection for mysql
-host = 'localhost'
-user='root'
-password='byy184'
+_login = mysql_credentials()
+host = _login["host"]
+user = _login["user"]
+password = _login["password"]
 # db_mysql='gmfldesktop12'
 db_mysql ='egp12inch'
 

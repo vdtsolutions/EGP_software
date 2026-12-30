@@ -23,7 +23,7 @@ from sklearn.cluster import DBSCAN
 import warnings
 warnings.filterwarnings('ignore')
 
-connection = pymysql.connect(host='localhost', user='root', password='Thehero2004', db='vdt')
+connection = pymysql.connect(host='localhost', user='root', password=os.environ.get("MYSQL_PASSWORD", ""), db='vdt')
 
 oddo1_ref = 0
 roll_ref = 0

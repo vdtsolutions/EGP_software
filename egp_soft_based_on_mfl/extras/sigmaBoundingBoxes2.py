@@ -21,7 +21,7 @@ import joblib
 import warnings
 warnings.filterwarnings('ignore')
 
-connection = pymysql.connect(host='localhost', user='root', password='Thehero2004', db='vdt')
+connection = pymysql.connect(host='localhost', user='root', password=os.environ.get("MYSQL_PASSWORD", ""), db='vdt')
 model = joblib.load("DLModeling/rf_width_model.pkl")
 
 oddo1_ref = 0

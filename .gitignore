@@ -1,0 +1,41 @@
+# Secrets: never commit these
+Authorization.json
+GCS_Auth.json
+mysql_credentials.json
+mysql_config_credentials.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+Environment/
+
+# Editors
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log
+
+# Inspection data and files the apps generate
+*.pkl
+*.csv
+heatmap.html
+runid.txt
+DataFrames/
+DataFrames1/
+DataFrames_rollLC/
+ClockDataFrames/
+Data Frames/
+Charts/
+Reports/
+fetched_data/
+backend_data/data_generated/
+
+# Keep the trained models and the old schema backup
+!egp_soft_based_on_mfl/backend_data/models_ML/**/*.pkl
+!**/sql backup/*.csv

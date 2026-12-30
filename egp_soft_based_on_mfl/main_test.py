@@ -1,4 +1,12 @@
+import os
 import sys
+
+# Allow "python main_test.py" from any folder: imports need the repo root,
+# and the app reads ./utils and ./backend_data relative to this folder.
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(APP_DIR))
+os.chdir(APP_DIR)
+
 from PyQt5 import QtWidgets
 import warnings
 warnings.filterwarnings('ignore')

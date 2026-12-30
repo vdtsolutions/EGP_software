@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from egp_soft_based_on_mfl.main_window.widgets.menubar_builder import build_menubar
 from PyQt5 import QtCore, QtWidgets, QtGui
 
@@ -24,14 +26,15 @@ def setupUi(self, MainWindow):
     # ---------- CENTRAL WIDGET WITH BACKGROUND ----------
     self.centralwidget = QtWidgets.QWidget(MainWindow)
     self.centralwidget.setObjectName("centralwidget")
+    background = (Path(__file__).resolve().parents[2] / "Components" / "icons" / "vdt_blur.png").as_posix()
     self.centralwidget.setStyleSheet("""
         QWidget#centralwidget {
-            background-image: url('D:/Anubhav/softwares/EGP_software/EGP_software/egp_soft_based_on_mfl/Components/icons/vdt_blur.png');
+            background-image: url('__BACKGROUND__');
             background-repeat: no-repeat;
             background-position: center;
             background-size: cover;
         }
-    """)
+    """.replace("__BACKGROUND__", background))
     MainWindow.setCentralWidget(self.centralwidget)
 
     # ---------- STACKED SCREENS ----------

@@ -10,7 +10,7 @@ from PyQt5.QtWidgets import (
 )
 from PyQt5.QtWebEngineWidgets import QWebEngineView
 from PyQt5.QtCore import QUrl
-from pyqt5_plugins.examplebutton import QtWidgets
+from PyQt5 import QtWidgets
 
 from egp_soft_based_on_mfl.Tabs.TAB_8_graphs.widgets.graphs_maker import plot_erf, plot_psafe, plot_depth, plot_orientation
 from egp_soft_based_on_mfl.extras.Defects import (plot_metal_loss, plot_sensor_percentage, plot_temperature)# Metal Loss and Sensor Loss Plot functions

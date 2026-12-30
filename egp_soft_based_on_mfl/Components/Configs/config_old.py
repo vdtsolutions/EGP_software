@@ -1,6 +1,7 @@
 import json
 import os
 import pymysql
+from egp_soft_based_on_mfl.Components.Configs.db_credentials import mysql_credentials
 from PyQt5 import QtWidgets
 from PyQt5.QtWidgets import *
 from PyQt5.QtWidgets import QMessageBox, QLabel
@@ -15,11 +16,11 @@ from PyQt5.QtWebEngineWidgets import QWebEngineView
 xyz = QWebEngineView
 no_weld_indicator = False
 
-# connection = pymysql.connect(host='localhost', user='root', password='byy184', db='gmfldesktop12')
+# connection = pymysql.connect(**mysql_credentials(), db='gmfldesktop12')
 # credentials = service_account.Credentials.from_service_account_file('./utils/Authorization.json')
 # storage_client = storage.Client.from_service_account_json('./utils/GCS_Auth.json')
 # sensor_values = json.loads(open('./utils/sensor_value_update.json').read())
-connection = pymysql.connect(host='localhost', user='root', password='byy184', db='mfldesktop')
+connection = pymysql.connect(**mysql_credentials(), db='mfldesktop')
 credentials = service_account.Credentials.from_service_account_file('./utils/Authorization.json')
 storage_client = storage.Client.from_service_account_json('./utils/GCS_Auth.json')
 sensor_values = json.loads(open('./utils/sensor_value_update.json').read())
@@ -226,7 +227,7 @@ def print_with_time(msg):
 # xyz = QWebEngineView
 # no_weld_indicator = False
 #
-# connection = pymysql.connect(host='localhost', user='root', password='byy184', db='gmfldesktop12')
+# connection = pymysql.connect(**mysql_credentials(), db='gmfldesktop12')
 # credentials = service_account.Credentials.from_service_account_file('./utils/Authorization.json')
 # storage_client = storage.Client.from_service_account_json('./utils/GCS_Auth.json')
 # sensor_values = json.loads(open('./utils/sensor_value_update.json').read())

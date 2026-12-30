@@ -32,7 +32,7 @@ class WatermarkWidget(QtWidgets.QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setStyleSheet("background-color: #f2f2f2;")  # grey background
-        self.watermark = QtGui.QPixmap(r"D:\Anubhav\vdt_backend\GMFL_12_Inch_Desktop\utils\Picture1.png")
+        self.watermark = QtGui.QPixmap(str(GMFL_ROOT / "utils" / "Picture1.png"))
     def paintEvent(self, event):
         painter = QtGui.QPainter(self)
         painter.setOpacity(0.08)  # transparency (adjust karo)

@@ -1,4 +1,7 @@
+from pathlib import Path
+
 import pymysql
+from egp_soft_based_on_mfl.Components.Configs.db_credentials import mysql_credentials
 from PyQt5.QtWidgets import QFrame, QPushButton, QHBoxLayout, QSpacerItem, QSizePolicy, QComboBox, QMessageBox
 from PyQt5.QtCore import Qt
 
@@ -7,12 +10,14 @@ from PyQt5.QtCore import Qt
 # from circular_dent_maker.modular_maker.workers import FetchDataWorker
 from egp_soft_based_on_mfl.Tabs.TAB_9_dent_analysis.modular_maker.workers import FetchDataWorker
 
-host = 'localhost'
-user='root'
-password='byy184'
+_login = mysql_credentials()
+host = _login["host"]
+user = _login["user"]
+password = _login["password"]
 db_mysql='egp12inch'
-folder_path = r"D:\Anubhav\data_egp\circular_dent_maker\modular_maker\data_clock"
-folder_path1 = r"D:\Anubhav\data_egp\circular_dent_maker\modular_maker\data_pkl"
+DENT_CACHE = Path(__file__).resolve().parents[3] / "backend_data" / "data_generated" / "dent_analysis"
+folder_path = str(DENT_CACHE / "data_clock")
+folder_path1 = str(DENT_CACHE / "data_pkl")
 
 class VDTToolbar(QFrame):
     def __init__(self, main_window, parent=None):
