@@ -17,8 +17,8 @@ credentials = service_account.Credentials.from_service_account_file('./utils/Aut
 storage_client = storage.Client.from_service_account_json('./utils/GCS_Auth.json')
 sensor_values = json.loads(open('./utils/sensor_value_update.json').read())
 print(connection)
-source_dataset_id = 'Egp_processed_data_12inch_without_time'
-source_table_id = 'Egp_12_copy_x1'
+source_dataset_id = 'Processed_data_12inch_aegp'
+source_table_id = 'Main_12_copy_x1'
 project_id = 'quantum-theme-334609'
 table_name = project_id + '.'+source_dataset_id + '.'+source_table_id
 client = bigquery.Client(credentials=credentials, project=project_id)
